@@ -397,7 +397,7 @@ describe('LayoutSelector', () => {
     const readSpy = vi
       .spyOn(exportImport, 'readJSONFile')
       .mockRejectedValueOnce(new Error('bad file'))
-      .mockResolvedValueOnce({} as ExportedLayout)
+      .mockResolvedValueOnce({})
     renderSelector()
     fireEvent.click(screen.getByRole('button', { name: /My Garden/i }))
 

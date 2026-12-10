@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-deprecated -- migration tests build pre-F008 data, which uses the deprecated bed field */
  
  
  

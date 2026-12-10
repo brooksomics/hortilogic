@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeEach, vi, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi, afterEach, type Mock } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useGardenInteractions } from './useGardenInteractions'
+import type { UndoSnapshotInput } from './useUndoToast'
 import { getStorageHealth, reportStorageWrite } from './useStorageHealth'
 import type { Crop, GardenProfile, GardenLayout, GardenBox } from '../types/garden'
 
@@ -11,7 +12,7 @@ describe('useGardenInteractions', () => {
   let mockPlantCrop: (index: number, crop: Crop) => void
   let mockRemoveCrop: (index: number) => void
   let mockUpdateProfile: (id: string, profile: GardenProfile) => void
-  let mockCaptureUndo: ReturnType<typeof vi.fn>
+  let mockCaptureUndo: Mock<(snapshot: UndoSnapshotInput) => void>
   let mockCurrentBed: (Crop | null)[]
   let allBoxesUpdated: GardenBox[]
 

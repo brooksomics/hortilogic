@@ -1,6 +1,7 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useLayoutActions } from './useLayoutActions'
+import type { UseLayoutManagerResult } from './useLayoutManager'
 import type { GardenLayout } from '../types/garden'
 
 describe('useLayoutActions', () => {
@@ -15,10 +16,10 @@ describe('useLayoutActions', () => {
 
   let manager: {
     layouts: Record<string, GardenLayout>
-    createLayout: ReturnType<typeof vi.fn>
-    renameLayout: ReturnType<typeof vi.fn>
-    deleteLayout: ReturnType<typeof vi.fn>
-    duplicateLayout: ReturnType<typeof vi.fn>
+    createLayout: Mock<UseLayoutManagerResult['createLayout']>
+    renameLayout: Mock<UseLayoutManagerResult['renameLayout']>
+    deleteLayout: Mock<UseLayoutManagerResult['deleteLayout']>
+    duplicateLayout: Mock<UseLayoutManagerResult['duplicateLayout']>
   }
 
   beforeEach(() => {
