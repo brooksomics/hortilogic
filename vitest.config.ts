@@ -13,6 +13,8 @@ export default mergeConfig(
       // implementation, breaking every test that touches localStorage.
       // Vitest 5 has no poolOptions (silently ignored); execArgv is top-level.
       execArgv: ['--no-experimental-webstorage'],
+      // App tests run role queries over 286 crops: ~2s locally, 5-6s on CI runners.
+      testTimeout: 15_000,
     },
   })
 )
