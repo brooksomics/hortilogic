@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 import { JSDOM } from 'jsdom'
 
 // Node >=22 defines an experimental localStorage global (undefined without

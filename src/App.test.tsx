@@ -173,6 +173,7 @@ describe('App', () => {
     global.Date = class extends RealDate {
       constructor() {
         super()
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- the mock returns a fixed Date
         return mockDate
       }
     }
@@ -203,6 +204,7 @@ describe('App', () => {
     global.Date = class extends RealDate {
       constructor() {
         super()
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment -- the mock returns a fixed Date
         return mockDate
       }
     }

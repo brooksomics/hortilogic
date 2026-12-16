@@ -1,12 +1,12 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useUndoToast } from './useUndoToast'
 import type { Crop, GardenBox, GardenStash, GardenLayout } from '../types/garden'
 
 describe('useUndoToast', () => {
-  let restoreBoxes: ReturnType<typeof vi.fn>
-  let restoreStash: ReturnType<typeof vi.fn>
-  let restoreLayout: ReturnType<typeof vi.fn>
+  let restoreBoxes: Mock<(boxes: GardenBox[]) => void>
+  let restoreStash: Mock<(stash: GardenStash) => void>
+  let restoreLayout: Mock<(layout: GardenLayout, layoutId: string) => void>
 
   beforeEach(() => {
     vi.useFakeTimers()
